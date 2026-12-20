@@ -1,0 +1,20 @@
+*.iml
+.gradle
+/.kotlin/
+/.idea/
+/local.properties
+.DS_Store
+/build
+/captures
+.externalNativeBuild
+.cxx
+local.properties
+
+# Entrega y material de presentación local
+/*.zip
+/*.rar
+/*.ppt*
+/*.apk
+/Guion*.md
+/REVISION*.md
+/evidencias/
