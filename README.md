@@ -1,5 +1,7 @@
 # La Masa
 
+[Repositorio del proyecto](https://github.com/Arekkusu17/Desarrollo_App_Moviles_I_EFT) · Versión 1.2
+
 Aplicación Android para gestionar clientes, pedidos y repartos de una pizzería. Funciona sin conexión con Kotlin, Jetpack Compose y MVVM. Los datos permanecen en el dispositivo.
 
 ## Capturas
@@ -38,7 +40,15 @@ La contraseña inicial es `Pizza1234`. Para restablecerla, selecciona el perfil 
 
 Crea un pedido para `cliente@pizza.cl`, márcalo como listo y entra con el repartidor asignado. Pulsa **Iniciar reparto**. Si sigue en camino después de 30 segundos, el cliente recibe un aviso de proximidad simulado. Cambia de perfil en el mismo dispositivo para consultar el historial.
 
+## Acceso al CSV
+
+`PedidosProvider` exige el permiso `com.example.pizzeriaapp.eft.permission.READ_ORDERS` de nivel `signature` para el acceso directo. Al compartir, la app concede al destinatario acceso temporal de solo lectura a `/pedidos.csv`.
+
 ## Pruebas
+
+Pasaron 4 pruebas unitarias y 13 instrumentadas en cada emulador (Medium Phone en vertical y Pixel Tablet en horizontal). Se verificaron los permisos del CSV, el inicio y cierre del reparto con `AvisosPedidoService`, las validaciones del formulario, el filtro por estado y las columnas del listado según el ancho disponible.
+
+![Android Studio con las 13 pruebas aprobadas en Pixel Tablet](evidencias_s9/v12-android-studio.jpg)
 
 ```sh
 ./gradlew :app:assembleDebug :app:testDebugUnitTest :app:lintDebug
