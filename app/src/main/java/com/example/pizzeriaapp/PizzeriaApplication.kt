@@ -13,10 +13,10 @@ import com.example.pizzeriaapp.persistencia.PedidosRepositorio
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 
-class PizzeriaApplication : Application() {
+open class PizzeriaApplication : Application() {
     internal var session by androidx.compose.runtime.mutableStateOf<DemoAccount?>(null)
     private val alerts by lazy { LocalAlerts(this) }
-    internal val repositorio by lazy {
+    internal open val repositorio: PedidosRepositorio by lazy {
         PedidosRepositorio(ArchivoPedidos(filesDir), contentResolver, alerts::schedule, alerts::post)
     }
     private val alimentacionInterna = MutableStateFlow<String?>(null)

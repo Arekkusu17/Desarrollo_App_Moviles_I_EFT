@@ -6,6 +6,10 @@
 
     <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
 
+    <permission
+        android:name="${applicationId}.permission.READ_ORDERS"
+        android:protectionLevel="signature" />
+
     <application
         android:name=".PizzeriaApplication"
         android:allowBackup="false"
@@ -43,8 +47,11 @@
         <service android:name=".AvisosPedidoService" android:exported="false"
             android:foregroundServiceType="shortService" />
         <provider android:name=".persistencia.PedidosProvider"
-            android:authorities="${applicationId}.pedidos" android:exported="false"
-            android:grantUriPermissions="true" />
+            android:authorities="${applicationId}.pedidos"
+            android:exported="true"
+            android:permission="${applicationId}.permission.READ_ORDERS">
+            <grant-uri-permission android:path="/pedidos.csv" />
+        </provider>
     </application>
 
 </manifest>
